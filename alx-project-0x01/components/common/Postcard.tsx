@@ -1,8 +1,8 @@
 import React from 'react'
 
-export const Postcard = () => {
+export const PostCard = () => {
   return (
-    <div>Postcard</div>
-    
+    <div>PostCard</div>
+
   )
 }
