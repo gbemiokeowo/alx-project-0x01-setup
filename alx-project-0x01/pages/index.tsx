@@ -1,6 +1,17 @@
+import { useState } from "react";
 import Header from "@/components/layout/Header";
+import UserModal from "@/components/common/UserModal";
+import { UserData } from "@/interfaces";
 
 const Home: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // For demo: start with no user (Add User flow)
+  const [selectedUser] = useState<UserData | undefined>(undefined);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
   return (
     <div className="flex flex-col h-screen">
       <Header />
@@ -12,13 +23,26 @@ const Home: React.FC = () => {
           <p className="mt-4 text-xl text-white">
             We're glad you're here. Explore and enjoy your experience.
           </p>
-          <button className="mt-6 px-6 py-3 bg-white text-blue-500 rounded-full font-semibold hover:bg-gray-200 transition">
+          {/* Button that triggers modal */}
+          <button
+            onClick={openModal}
+            className="mt-6 px-6 py-3 bg-white text-blue-500 rounded-full font-semibold hover:bg-gray-200 transition"
+          >
             Get Started
           </button>
-            </div>
+        </div>
       </main>
+
+      {/* UserModal integration */}
+      <UserModal
+        user={selectedUser}
+        isOpen={isModalOpen}
+        onClose={closeModal}
+      />
     </div>
-  )
-}
+  );
+};
 
 export default Home;
+
+
