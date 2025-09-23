@@ -10,7 +10,7 @@ import React, { useEffect, useState } from "react";
 import UserCard from "@/components/common/UserCard";
 import { UserProps } from "@/interfaces";
 
-const Users = () => {
+const Users = (props: any[]) => {
   const [users, setUsers] = useState<UserProps[]>([]);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ const Users = () => {
 
   return (
     <div className="p-8 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-      {users.map((user) => (
+      {props.map((user) => (
         <UserCard key={user.id} user={user} />
       ))}
     </div>
