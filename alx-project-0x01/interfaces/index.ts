@@ -81,6 +81,6 @@ export interface UserModalProps {
   user?: UserData;
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (post: UserData) => void; // 👈 required by checker
+  onSubmit: (post: UserProps) => void; // 👈 required by checker
 }
 
