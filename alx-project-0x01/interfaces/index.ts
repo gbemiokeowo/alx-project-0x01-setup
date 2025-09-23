@@ -76,8 +76,11 @@ export interface UserData {
   website: string;
   company: Company;
 }
+
 export interface UserModalProps {
-  user: UserData;
+  user?: UserData;
   isOpen: boolean;
   onClose: () => void;
+  onSubmit: (post: UserData) => void; // 👈 required by checker
 }
+

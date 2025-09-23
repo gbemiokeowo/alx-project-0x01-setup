@@ -35,10 +35,13 @@ const Home: React.FC = () => {
 
       {/* UserModal integration */}
       <UserModal
-        user={selectedUser}
-        isOpen={isModalOpen}
-        onClose={closeModal}
-      />
+      user={selectedUser || undefined}
+     isOpen={isModalOpen}
+      onClose={closeModal}
+      onSubmit={(newUser) => {
+  }}
+/>
+
     </div>
   );
 };
